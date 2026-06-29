@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8" />
+    <title>Трекер тестов рекламных связок</title>
+    <style>
+        :root {
+            --bg: #f5f7fa;
+            --card: #ffffff;
+            --text: #2c3e50;
+            --accent: #3498db;
+            --green: #2ecc71;
+            --red: #e74c3c;
+            --gray: #95a5a6;
+        }
+
+        body {
+            font-family: system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            margin: 0;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        h1 {
+            margin-bottom: 24px;
+        }
+
+        /* Панель добавления */
+        .add-panel {
+            background: var(--card);
+            padding: 24px;
+            border-radius: 12px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+        }
+
+        @media (max-width: 768px) {
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .form-group {
+            margin-bottom: 12px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 6px;
+            font-weight: 600;
+            font-size: 13px;
+            color: var(--gray);
+        }
+
+        input,
+        select {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            box-sizing: border-box;
+        }
+
+        button.primary {
+            background: var(--accent);
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+        }
+
+        button.secondary {
+            background: #ecf0f1;
+            color: var(--text);
+            border: 1px solid #ccc;
+            padding: 10px 16px;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        /* Таблица */
+        .table-area {
+            background: var(--card);
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+            margin-top: 24px;
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 14px;
+        }
+
+        th,
+        td {
+            padding: 12px;
+            text-align: left;
+            border-bottom: 1px solid #eee;
+        }
+
+        th {
+            color: var(--gray);
+            font-weight: 600;
+        }
+
+        tr.top-row {
+            background: rgba(46, 204, 113, 0.08);
+        }
+
+        tr.bad-row {
+            background: rgba(231, 76, 60, 0.08);
+        }
+
+        .metric-cell.profit {
+            font-weight: 700;
+            color: var(--green);
+        }
+
+        .metric-cell.loss {
+            font-weight: 700;
+            color: var(--red);
+        }
+
+        .filters {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 16px;
+            flex-wrap: wrap;
+        }
+
+        .filter-btn {
+            background: #ecf0f1;
+            color: var(--text);
+            border: 1px solid #ccc;
+            padding: 8px 14px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 13px;
+        }
+
+        .filter-btn.active {
+            background: var(--accent);
+            color: white;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+        <h1>Трекер рекламных связок</h1>
+
+        <!-- Панель добавления -->
+        <div class="add-panel">
+            <h3>Добавить новую связку</h3>
+            <div class="form-grid">
+                <div class="form-group">
+                    <label>Оффер</label>
+                    <input type="text" id="offer" placeholder="Например: Нутра крем для суставов" />
+                </div>
+                <div class="form-group">
+                    <label>Креатив (ID / ссылка)</label>
+                    <input type="text" id="creative" placeholder="ID или ссылка на макет" />
+                </div>
+                <div class="form-group">
+                    <label>Источник трафика</label>
+                    <select id="source">
+                        <option value="FB">Facebook</option>
+                        <option value="TikTok">TikTok</option>
+                        <option value="Telegram">Telegram</option>
+                        <option value="Google">Google Ads</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Гео</label>
+                    <select id="geo">
+                        <option value="Tier-1">Tier-1</option>
+                        <option value="Tier-2">Tier-2</option>
+                        <option value="Tier-3">Tier-3</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Вертикаль</label>
+                    <select id="vertical">
+                        <option value="Нутра">Нутра</option>
+                        <option value="Гемблинг">Гемблинг</option>
+                        <option value="Крипта">Крипта</option>
+                        <option value="eCom">eCom</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Бюджет (руб)</label>
+                    <input type="number" id="budget" placeholder="10000" />
+                </div>
+                <div class="form-group">
+                    <label>Показы</label>
+                    <input type="number" id="impressions" placeholder="50000" />
+                </div>
+                <div class="form-group">
+                    <label>Клики</label>
+                    <input type="number" id="clicks" placeholder="250" />
+                </div>
+                <div class="form-group">
+                    <label>Лиды</label>
+                    <input type="number" id="leads" placeholder="20" />
+                </div>
+                <div class="form-group">
+                    <label>Продажи</label>
+                    <input type="number" id="sales" placeholder="5" />
+                </div>
+                <div class="form-group">
+                    <label>Выручка (руб)</label>
+                    <input type="number" id="revenue" placeholder="25000" />
+                </div>
+            </div>
+            <button class="primary" id="addBtn" style="margin-top: 20px;">Добавить связку</button>
+        </div>
+
+        <!-- Фильтры -->
+        <div class="filters">
+            <button class="filter-btn active" data-filter="all">Все</button>
+            <button class="filter-btn" data-filter="Нутра">Нутра</button>
+            <button class="filter-btn" data-filter="Гемблинг">Гемблинг</button>
+            <button class="filter-btn" data-filter="Крипта">Крипта</button>
+            <button class="filter-btn" data-filter="eCom">eCom</button>
+            <button class="secondary" id="exportBtn" style="margin-left: auto;">Экспорт в CSV</button>
+        </div>
+
+        <!-- Таблица -->
+        <div class="table-area">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Оффер</th>
+                        <th>Креатив</th>
+                        <th>Источник</th>
+                        <th>Гео</th>
+                        <th>Вертикаль</th>
+                        <th>Бюджет</th>
+                        <th>CTR</th>
+                        <th>CR</th>
+                        <th>CPL</th>
+                        <th>Прибыль</th>
+                        <th>ROI</th>
+                    </tr>
+                </thead>
+                <tbody id="tableBody"></tbody>
+            </table>
+        </div>
+    </div>
+
+    <script src="tracker.js"></script>
+</body>
+
+</html>
